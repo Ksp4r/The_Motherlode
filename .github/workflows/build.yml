@@ -26,9 +26,9 @@ jobs:
           npm install   # Install your npm dependencies
 
       - name: Set up Rust
-        uses: actions/setup-rust@v1.7.0   # Set up Rust toolchain
+        uses: actions/setup-rust@v2   # Set up Rust toolchain
         with:
-          rust-version: '1.56'   # Adjust based on your Rust version needs
+          rust-version: '1.28'   # Adjust based on your Rust version needs
 
       - name: Install Tauri dependencies
         run: |
