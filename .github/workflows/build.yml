@@ -1,0 +1,46 @@
+name: Build Tauri App for Linux
+
+on:
+  push:
+    branches:
+      - main   # Trigger the workflow on pushes to the `main` branch
+  pull_request:
+    branches:
+      - main   # Trigger the workflow on PRs to the `main` branch
+
+jobs:
+  build:
+    runs-on: ubuntu-latest   # Use the latest Ubuntu runner
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v2   # Check out the code from your repository
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v2
+        with:
+          node-version: '22'  # Set the Node.js version you're using (adjust as necessary)
+
+      - name: Install dependencies
+        run: |
+          npm install   # Install your npm dependencies
+
+      - name: Set up Rust
+        uses: actions/setup-rust@v1   # Set up Rust toolchain
+        with:
+          rust-version: '1.56'   # Adjust based on your Rust version needs
+
+      - name: Install Tauri dependencies
+        run: |
+          sudo apt update
+          sudo apt install -y libwebkit2gtk-4.0-dev  # Install dependencies for Tauri
+
+      - name: Build Tauri App for Linux
+        run: |
+          npm run tauri build  # This assumes you have a `tauri` build script set up in your `package.json`
+
+      - name: Upload built app as artifact
+        uses: actions/upload-artifact@v2
+        with:
+          name: tauri-linux-build
+          path: ./src-tauri/target/release/bundle/deb   # Adjust to your actual build output location
