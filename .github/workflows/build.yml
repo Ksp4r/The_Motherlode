@@ -29,6 +29,10 @@ jobs:
         uses: actions/setup-rust@v2   # Set up Rust toolchain
         with:
           rust-version: '1.28'   # Adjust based on your Rust version needs
+          
+        run: |
+          rustup update stable
+          rustup default stable
 
       - name: Install Tauri dependencies
         run: |
