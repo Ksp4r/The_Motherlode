@@ -102,6 +102,19 @@ note-ref {
 	padding: 10px;
 	border-right: 1px solid;
 }
+.full{
+	flex-flow: row wrap;
+	grid-column: 1 / Span 3;
+	justify-content: space-around;
+}
+#ingredient-container::before{
+	display:block;
+	width:100%;
+	color:var(--title);
+	font-weight:bold;
+	font-size:1.5em;
+	content:"Ingredients:";
+}
 .ingredient-group {
 	display: flex;
 	flex-flow: column;
@@ -129,6 +142,14 @@ note-ref {
 	padding: 10px;
 	border-left: 1px solid;
 }
+#method-container::before{
+	display:block;
+	width:100%;
+	color:var(--title);
+	font-weight:bold;
+	font-size:1.5em;
+	content:"Method:";
+}
 .method-list {
 	counter-reset: item;
 	page-break-inside: avoid;
@@ -147,9 +168,18 @@ note-ref {
 	border-top: 1px solid;
 	width:100%;
 }
+.notes-container::before{
+	display:block;
+	width:100%;
+	color:var(--title);
+	font-weight:bold;
+	font-size:1.5em;
+	content:"Notes:";
+}
 .note { 	/*Legacy*/
 	color: var(--second);
 }
+
 .nutrition-container {
 	grid-column: 1;
 	grid-row:4;

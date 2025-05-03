@@ -4,7 +4,7 @@
   "version": "0.1.0",
   "identifier": "The.Motherlode",
   "build": {
-    "frontendDist": "./assets"
+    "frontendDist": "../assets"
   },
   "app": {
     "windows": [
