@@ -9,22 +9,9 @@ jobs:
   publish-tauri:
     permissions:
       contents: write
-    strategy:
-      fail-fast: false
-      matrix:
-        include:
-          - platform: 'macos-latest' # for Arm based macs (M1 and above).
-            args: '--target aarch64-apple-darwin'
-          - platform: 'macos-latest' # for Intel based macs.
-            args: '--target x86_64-apple-darwin'
-          - platform: 'ubuntu-22.04' # for Linux Builds on an Arm system
-            args: '--target aarch64-unknown-linux-gnu'
-          - platform: 'ARM64' # for Tauri v1 you could replace this with ubuntu-20.04.
-            args: '--target aarch64-unknown-linux-gnu'
-          - platform: 'windows-latest'
-            args: ''
-
-    runs-on: ARM64
+    
+    runs-on: ubuntu-latest
+    
     steps:
       - uses: actions/checkout@v4
 
@@ -32,16 +19,19 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: lts/*
-
-      - name: install Rust stable
-        uses: dtolnay/rust-toolchain@stable
-        with:
-          target: aarch64-unknown-gnu
-          override: true
-
+          
+      - name: install Rust target
+        run: rustup target add aarch64-unknown-linux-gnu
+        
       - name: install frontend dependencies
-        run: npm install # change this to npm, pnpm or bun depending on which one you use.
-
+        run: npm install
+        
+      - name: Build frontend
+        run: npm run build
+        
+      - name: install cross-compilation tools
+        run: sudo apt-get update && sudo apt-get install -y gcc-aarch64-linux-gnu
+        
       - uses: tauri-apps/tauri-action@v0
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -51,4 +41,3 @@ jobs:
           releaseBody: 'See the assets to download this version and install.'
           releaseDraft: true
           prerelease: false
-          args: 'aarch64'
