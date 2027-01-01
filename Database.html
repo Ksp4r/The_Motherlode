@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html>
+	<head>
+		<meta http-equiv="X-UA-Compatible" content="IE=edge">
+		<meta name="viewport" content="width=device-width, user-scalable=no">
+		<link rel='icon' href="img/Favicon.svg"/>
+		<title>The Motherload</title>
+		<link rel="stylesheet" href="css/Themes.css"/>
+		<link rel="stylesheet" href="css/Database.css"/>
+		<script src="js/List.js"></script>
+	</head>
+	<body onload='relist();'>
+		<header>
+			<!--Side bar toggle-->
+			<label class="switch float" style="width:45px; height:45px;">
+				<input type="checkbox" id='sidebar.Show' onchange="filtershow('sidebar', this.checked)">
+				<img class="toggle flyright" src="img/Arrow.svg" transform='rotate(90deg)'/>
+			</label>
+			<!--Title filter-->
+			<label class="float" style="margin-top:15px;">
+				<input class="textFilter" id="Tfilter" type="text" placeholder="Search Recipe" onchange='relist();'>
+			</label>
+			<!--Recipe count-->
+			<div class="float">
+				<p id="rcount"></p>
+			</div>
+		</header>
+		<!--Sidebar-->
+		<div>
+			<div id="sidebar" class="sidebar">
+				<div class="header filter">
+					Meal:
+					<label class="switch" style="width:30px; height:30px;">
+						<input type="checkbox" id='meal.Show' onchange="filtershow('meal', this.checked)">
+						<img class="toggle flydown" src="img\Arrow.svg"/>
+					</label>
+				</div>
+				<ul class="checklist" data-toggle='off' id="meal">
+				</ul>
+				<div class="header filter">
+					Style:
+					<label class="switch" style="width:30px; height:30px;">
+						<input type="checkbox" id='style.Show' onchange="filtershow('style', this.checked)">
+						<img class="toggle flydown" src="img\Arrow.svg"/>
+					</label>
+				</div>
+				<ul class="checklist" data-toggle='off' id="style">
+				</ul>
+				<div class="header filter">
+					Diet:
+					<label class="switch" style="width:30px; height:30px;">
+						<input type="checkbox" id='diet.Show' onchange="filtershow('diet', this.checked)">
+						<img class="toggle flydown" src="img\Arrow.svg"/>
+					</label>
+				</div>
+				<ul class="checklist" data-toggle='off' id="diet">
+				</ul>
+				<div class="header filter">
+					Main Ingredients:
+					<label class="switch" style="width:30px; height:30px;">
+						<input type="checkbox" id='hero.Show' onchange="filtershow('hero', this.checked)">
+						<img class="toggle flydown" src="img\Arrow.svg"/>
+					</label>
+				</div>
+				<ul class="checklist" data-toggle='off' id='hero'>
+				</ul>
+				<div class='header filter'>
+					Keywords:
+					<label class="switch" style="width:30px; height:30px;">
+						<input type="checkbox" id='keyword.Show' onchange="filtershow('keyword', this.checked)">
+						<img class="toggle flydown" src="img\Arrow.svg"/>
+					</label>
+				</div>
+				<ul class='checklist' data-toggle='off' id='keyword'>
+				</ul>
+			</div>
+			<ul class="grid" id="recipelist">
+			</ul>
+		</div>
+		<script src="js/Database.js"></script>
+	</body>
+</html>
