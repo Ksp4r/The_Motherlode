@@ -1,0 +1,23 @@
+:root {
+	--second: #777777;
+	--strike: #c3c3c3;
+	--title: #00009a;
+	--highlight: #f4796c;
+	--cDark: #222b35;
+	--cMid: #445469;
+	--cLight: #5c728f;
+	--DessertB: #efcfcf;
+	--DessertT: #ff4949;
+	--SideB: #8ea792;
+	--SideT: #26562e;
+	--CondimentB: #9ea558;
+	--CondimentT: #1b4402;
+	--DrinkB: #aeaef9;
+	--DrinkT: #434360;
+	--MainB: #958987; 
+	--MainT: #331c18; 
+	--BreakfastB: #ffda8e;
+	--BreakfastT: #dd4b15;
+	--MethodB: #5c728f;
+	--MethodT: white;
+}
